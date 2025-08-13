@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Personal Finance Tracker</h1>
+
+    <div style="text-align: right;">
+        <button id="toggle-dark-mode" class="dark-toggle">🌙 Dark Mode</button>
+    </div>
+
+
+    <div class="balance">
+      <h2>Current Balance</h2>
+      <p id="balance">R0.00</p>
+    </div>
+
+<div class="chart-container">
+  <h3 style="text-align:center;">Income vs Expenses</h3>
+  <canvas id="financeChart"></canvas>
+</div>
+
+
+
+    <div class="summary">
+      <div class="income">
+        <h3>Income</h3>
+        <p id="income">R0.00</p>
+      </div>
+      <div class="expense">
+        <h3>Expenses</h3>
+        <p id="expense">R0.00</p>
+      </div>
+    </div>
+
+
+<form id="transaction-form">
+  <input type="text" id="description" placeholder="Enter description" required>
+  <input type="number" id="amount" placeholder="Enter amount (use negative for expenses)" required>
+
+  <select id="category" required>
+    <option value="" disabled selected>Select category</option>
+    <option value="Salary">Salary</option>
+    <option value="Groceries">Groceries</option>
+    <option value="Transport">Transport</option>
+    <option value="Bills">Bills</option>
+    <option value="Entertainment">Entertainment</option>
+  </select>
+
+  <input type="month" id="date" required>
+
+  <button type="submit">Add Transaction</button>
+</form>
+
+
+
+<h3>Filter Transactions</h3>
+<div class="filters">
+  <select id="filter-month">
+    <option value="">All Months</option>
+  </select>
+
+  <select id="filter-category">
+    <option value="">All Categories</option>
+    <option value="Salary">Salary</option>
+    <option value="Groceries">Groceries</option>
+    <option value="Transport">Transport</option>
+    <option value="Bills">Bills</option>
+    <option value="Entertainment">Entertainment</option>
+  </select>
+   <button id="reset-data">🔄 Clear All Data</button>
+</div>
+
+    <h3>Transaction History</h3>
+    <ul id="transaction-list"></ul>
+  </div>
+
+ 
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>
